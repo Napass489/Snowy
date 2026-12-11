@@ -1,0 +1,14 @@
+name = "nudeestore"
+main = "worker.mjs"
+compatibility_date = "2026-12-11"
+keep_vars = true
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/nudee-admin", "/api/nudee-admin/*"]
+
+[[ratelimits]]
+name = "ADMIN_LOGIN_LIMIT"
+namespace_id = "916430245"
+simple = { limit = 6, period = 60 }
